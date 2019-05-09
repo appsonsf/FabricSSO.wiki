@@ -44,12 +44,27 @@ Minio是一个对象存储服务，类似Azure Storage或者AWS S3。凡是在�
 
 ## 本地安装Elasticsearch服务器
 
-具体见官方的安装向导
+本账号下开源的项目里的Service Fabric服务都使用到了[EventFlow](https://github.com/Azure/diagnostics-eventflow)作为日志聚合中间件，在当前的配置下，使用Elasticsearch作为日志存储库，所以需要在开发环境安装Elasticsearch。
+
+Elasticsearch的安装具体[官方的安装向导](https://www.elastic.co/downloads/elasticsearch)。
 
 ## 本地安装Redis服务器
 
-SignalR 背板所需。通过 [Redis for Windows](https://github.com/MicrosoftArchive/redis) 来安装。
+SignalR背板所需。通过 [Redis for Windows](https://github.com/MicrosoftArchive/redis) 来安装。
 
 ## 本地Nuget包
 
-TBD
+有一些依赖的函数库是作为Nuget来引用的，但是这些函数库仅在AppsOnSF中有用，所以并没有发布到nuget.org中去（不然那里都快变成垃圾场了）。有两者方式解决这个问题，一个是使用本地（或共享）目录来放置这些Nuget包，另外一个使用Nuget服务器来放置（可以自行搭建服务器，也可以直接使用Azure DevOps中的Packages功能。
+
+如下函数库需要进行处理：
+
+- [Common](https://github.com/appsonsf/Common)里面的：
+  - AppsOnSF.Common.BaseServices
+  - AppsOnSF.Common.Options
+  - AppsOnSF.Common.Utilities
+- [MsgContracts](MsgContracts)里面的：
+  - Base.Mdm.Org.MsgContracts
+
+## 通用服务
+
+一些依赖的基础服务需要通过源代码来自行（手动或者通过CD）部署到SF集群中
