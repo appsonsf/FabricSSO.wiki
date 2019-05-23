@@ -76,11 +76,13 @@ SignalR背板所需。通过 [Redis for Windows](https://github.com/MicrosoftArc
   - DataProtectionService：一个用于把ASP.NET Core DataProtection加密数据保存到有状态服务，简化了在SF集群中分布式环境的DataProtection的实现。
 - [Infrastructure](https://github.com/appsonsf/Infrastructure)里面的：
   - [TraefikSfApp](https://github.com/appsonsf/Infrastructure/tree/master/TraefikSfApp)：如果你需要利用Traefik作为Ingress，那么可以发布此SfApp到SF集群中。
-  - [MinioSfApp](https://github.com/appsonsf/Infrastructure/tree/master/MinioSfApp)：虽然Minio可以以二进制的方式运行，但是为了方便使用Minio，也可以发布此Sfapp到SF集群中。
+  - [MinioSfApp](https://github.com/appsonsf/Infrastructure/tree/master/MinioSfApp)：虽然Minio可以以二进制的方式运行，但是为了方便使用Minio，也可以发布此SfApp到SF集群中。
 
   注：SimpleKeyValueService计划会支持多分区。
 
 ## 运行和调试
+
+预先启动RabbitMQ、SQL Server，Minio（FabricSSO可选）、ElasticSearch（可选）、Redis（调试模式可选）服务，并确保能够正常连接。
 
 克隆或下载源代码到本地，以管理员权限启动VS，打开FabricSSO.sln，把SsoSfApp设置为启动项目，按F5即可让VS把应用部署到本地集群，并启动调试。
 
