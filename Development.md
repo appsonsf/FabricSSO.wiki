@@ -65,6 +65,29 @@ SignalR背板所需。通过 [Redis for Windows](https://github.com/MicrosoftArc
 - [MsgContracts](MsgContracts)里面的：
   - Base.Mdm.Org.MsgContracts
 
+注：Common的包未来有可能发布到nuget.org，发布后会在这里更新说明。
+
 ## 通用服务
 
-一些依赖的基础服务需要通过源代码来自行（手动或者通过CD）部署到SF集群中
+一些依赖的基础服务需要通过源代码来自行（手动或者通过CD）部署到SF集群中。
+
+- [Common](https://github.com/appsonsf/Common)里面的：
+  - SimpleKeyValueService：一个基于有状态服务实现的简单键值KV存储，可以保存一些临时的简单数据，比如：手机验证码等
+  - DataProtectionService：一个用于把ASP.NET Core DataProtection加密数据保存到有状态服务，简化了在SF集群中分布式环境的DataProtection的实现。
+- [Infrastructure](https://github.com/appsonsf/Infrastructure)里面的：
+  - [TraefikSfApp](https://github.com/appsonsf/Infrastructure/tree/master/TraefikSfApp)：如果你需要利用Traefik作为Ingress，那么可以发布此SfApp到SF集群中。
+  - [MinioSfApp](https://github.com/appsonsf/Infrastructure/tree/master/MinioSfApp)：虽然Minio可以以二进制的方式运行，但是为了方便使用Minio，也可以发布此Sfapp到SF集群中。
+
+  注：SimpleKeyValueService计划会支持多分区。
+
+## 运行和调试
+
+克隆或下载源代码到本地，以管理员权限启动VS，打开FabricSSO.sln，把SsoSfApp设置为启动项目，按F5即可让VS把应用部署到本地集群，并启动调试。
+
+各个Web服务的访问地址如下：
+
+- 账户中心：[AccountCenterWeb](http://localhost:10101)
+- 管理后台：[ManageConsoleWeb](http://localhost:10102)
+- 登录接口：[SecurityTokenWeb](http://localhost:10103)
+
+通过访问如下地址 <http://localhost:10102/api/IntialData/Seed?token=013469bb16a2404889bf3e613e429f06> 来初始化数据，以获得默认管理员账号，以便可以登录管理后台：sso_admin/FabricSSO
