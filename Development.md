@@ -22,7 +22,7 @@ Service Fabric的开发向导见官网：<https://docs.microsoft.com/zh-cn/azure
 ## 安装SQL Server 2017 Express
 
 安装数据库时候，需要使用默认实例名(SQLEXPRESS)。同时把“Network Service”添加为管理员，以便Service Fabric的集群可以通过集成方式访问数据库。如下图：
-![安装SQL Server Express.png](attachments/安装SQL-Server-Express-a1075ce1-2627-4b7e-b5f6-5e9888b37291.png)
+![安装SQL Server Express.png](.attachments/安装SQL-Server-Express-a1075ce1-2627-4b7e-b5f6-5e9888b37291.png)
 
 ## 安装RabbitMQ
 
@@ -56,13 +56,13 @@ SignalR背板所需。通过 [Redis for Windows](https://github.com/MicrosoftArc
 
 有一些依赖的函数库是作为Nuget来引用的，但是这些函数库仅在AppsOnSF中有用，所以并没有发布到nuget.org中去（不然那里都快变成垃圾场了）。有两者方式解决这个问题，一个是使用本地（或共享）目录来放置这些Nuget包，另外一个使用Nuget服务器来放置（可以自行搭建服务器，也可以直接使用Azure DevOps中的Packages功能。
 
-如下函数库需要进行处理：
+如下函数库需要克隆或下载下面的Repos进行编译打包：
 
-- [Common](https://github.com/appsonsf/Common)里面的：
+- [Common](https://github.com/appsonsf/Common) 这个Repos里面的：
   - AppsOnSF.Common.BaseServices
   - AppsOnSF.Common.Options
   - AppsOnSF.Common.Utilities
-- [MsgContracts](MsgContracts)里面的：
+- [MsgContracts](https://github.com/appsonsf/MsgContracts) 这个Repos里面的：
   - Base.Mdm.Org.MsgContracts
 
 注：Common的包未来有可能发布到nuget.org，发布后会在这里更新说明。
@@ -71,10 +71,10 @@ SignalR背板所需。通过 [Redis for Windows](https://github.com/MicrosoftArc
 
 一些依赖的基础服务需要通过源代码来自行（手动或者通过CD）部署到SF集群中。
 
-- [Common](https://github.com/appsonsf/Common)里面的：
+- [Common](https://github.com/appsonsf/Common) 这个Repos里面的：
   - SimpleKeyValueService：一个基于有状态服务实现的简单键值KV存储，可以保存一些临时的简单数据，比如：手机验证码等
   - DataProtectionService：一个用于把ASP.NET Core DataProtection加密数据保存到有状态服务，简化了在SF集群中分布式环境的DataProtection的实现。
-- [Infrastructure](https://github.com/appsonsf/Infrastructure)里面的：
+- [Infrastructure](https://github.com/appsonsf/Infrastructure) 这个Repos里面的：
   - [TraefikSfApp](https://github.com/appsonsf/Infrastructure/tree/master/TraefikSfApp)：如果你需要利用Traefik作为Ingress，那么可以发布此SfApp到SF集群中。
   - [MinioSfApp](https://github.com/appsonsf/Infrastructure/tree/master/MinioSfApp)：虽然Minio可以以二进制的方式运行，但是为了方便使用Minio，也可以发布此SfApp到SF集群中。
 
