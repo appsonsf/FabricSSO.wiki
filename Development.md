@@ -22,7 +22,7 @@ Service Fabric的开发向导见官网：<https://docs.microsoft.com/zh-cn/azure
 ## 安装SQL Server 2017 Express
 
 安装数据库时候，需要使用默认实例名(SQLEXPRESS)。同时把“Network Service”添加为管理员，以便Service Fabric的集群可以通过集成方式访问数据库。如下图：
-![安装SQL Server Express.png](.attachments/安装SQL-Server-Express-a1075ce1-2627-4b7e-b5f6-5e9888b37291.png)
+![安装SQL Server Express.png](.attachments/a1075ce1-2627-4b7e-b5f6-5e9888b37291.png)
 
 ## 安装RabbitMQ
 
