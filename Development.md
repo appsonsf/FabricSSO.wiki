@@ -64,6 +64,7 @@ SignalR背板所需。通过 [Redis for Windows](https://github.com/MicrosoftArc
   - AppsOnSF.Common.Utilities
 - [MsgContracts](https://github.com/appsonsf/MsgContracts) 这个Repos里面的：
   - Base.Mdm.Org.MsgContracts
+  - Base.Csi.Sms.MsgContracts
 
 注：Common的包未来有可能发布到nuget.org，发布后会在这里更新说明。
 
@@ -80,6 +81,15 @@ SignalR背板所需。通过 [Redis for Windows](https://github.com/MicrosoftArc
 
   注：SimpleKeyValueService计划会支持多分区。
 
+## 模拟服务
+
+由于FabricSSO会依赖一些额外的服务，这些服务的代码暂时没有放到AppsOnSF，所以目前暂时提供一些模拟功能以支持FabricSSO能顺利运行（完成Demo的过程）。
+
+克隆或下载[MockApi](https://github.com/appsonsf/MockApi)，部署服务到SF集群，会获得如下两个服务：
+
+- MdmDataDistributeApi：人员主数据接口。当用户访问FabricSSO的AccountCenter服务注册账号的时候，需要依赖这个接口提供的人员基础数据。需要手动访问这个接口把模拟的数据先写入（暂存在内存中），以便让AccountCenter服务调取。具体操作见下。
+- SmsService：短信发送接口。在注册账号、手机验证码登录的时候，需要通过这个服务来发送手机验证码。在FabricSSO（通过EventBus）调用这个这个服务后，可以手动访问相关接口来得到验证码的值。具体操作见下。
+
 ## 运行和调试
 
 预先启动RabbitMQ、SQL Server，Minio（FabricSSO可选）、ElasticSearch（可选）、Redis（调试模式可选）服务，并确保能够正常连接。
@@ -93,3 +103,28 @@ SignalR背板所需。通过 [Redis for Windows](https://github.com/MicrosoftArc
 - 登录接口：[SecurityTokenWeb](http://localhost:10103)
 
 通过访问如下地址 <http://localhost:10102/api/IntialData/Seed?token=013469bb16a2404889bf3e613e429f06> 来初始化数据，以获得默认管理员账号，以便可以登录管理后台：sso_admin/FabricSSO
+
+要模拟账户注册，需要遵循如下步骤：
+
+1. POST <http://localhost:10152/api/Contacts>，传递类似如下body：
+
+   ``` JSON
+    {
+        "Name":"YourName",
+        "IdCardNo":"YourIdCardNo",
+        "Mobile":"YourMobilePhoneNumber",
+        "Number":"YourEmployeeNumber"
+    }
+   ```
+
+   以上存储到模拟接口的人员基础数据，5分钟有效。
+
+1. GET <http://localhost:10152/api/contacts/?idCardNo=YourIdCardNo>，来查看刚刚暂存的信息
+
+1. 访问 <http://localhost:10101>，在对应的空格填入第1步填入的信息。
+
+1. 点击“发送验证码”，访问 <http://localhost:8618/api/MobileCode?mobile=YourMobilePhoneNumber>，来获得验证码的值
+
+1. 填入验证码，点击“提交”完成注册
+
+1. 访问 <http://localhost:10103>，尝试用刚刚注册的账户进行登录
