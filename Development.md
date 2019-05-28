@@ -99,6 +99,8 @@ SignalR背板所需。通过 [Redis for Windows](https://github.com/MicrosoftArc
 
 预先启动RabbitMQ、SQL Server，Minio（FabricSSO可选）、ElasticSearch（可选）、Redis（调试模式可选）服务，并确保能够正常连接。
 
+在SQL Server中预先创建名为"SsoSfApp_MC_HangfireDb"的空数据库，因为Hangfire无法自动创建数据库。
+
 克隆或下载源代码到本地，以管理员权限启动VS，打开FabricSSO.sln，把SsoSfApp设置为启动项目，按F5即可让VS把应用部署到本地集群，并启动调试。
 
 各个Web服务的访问地址如下：
