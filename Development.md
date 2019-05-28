@@ -32,6 +32,11 @@ MassTransit的开发向导见官网：<http://masstransit-project.com/MassTransi
 
 RabbitMQ的开发向导见官网：<https://www.rabbitmq.com/documentation.html>
 
+RabbitMQ需要有如下要求：
+
+- 额外创建两个Virtual Host："sso2mdm"和"mdm"
+- 本地调试的时候，guest/guest为默认账户密码，且能访问以上两个VH
+
 ## 安装Minio
 
 Minio是一个对象存储服务，类似Azure Storage或者AWS S3。凡是在微服务中涉及到文件存储的地方都使用Minio。
