@@ -1,6 +1,6 @@
 # Demo的访问
 
-我在Azure上搭建了一个Demo（不保证会一直在线）。访问地址如下：
+我在Azure上（使用了一个3Nodes的集群和一台运行基础设施服务的虚拟机）搭建了一个Demo（不保证会一直在线）。访问地址如下：
 
 - 账户中心: <http://account.appsonsf.zyg.cloud>
 - 管理后台: <http://sso-mc.appsonsf.zyg.cloud>
