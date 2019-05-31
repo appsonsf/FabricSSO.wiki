@@ -111,9 +111,11 @@ SignalR背板所需。通过 [Redis for Windows](https://github.com/MicrosoftArc
 
 通过访问如下地址 <http://localhost:10102/api/IntialData/Seed?token=013469bb16a2404889bf3e613e429f06> 来初始化数据，以获得默认管理员账号，以便可以登录管理后台：sso_admin/FabricSSO
 
+## 注册账户
+
 要模拟账户注册，需要遵循如下步骤：
 
-1. POST <http://localhost:10152/api/Contacts>，传递类似如下body：
+1. 往模拟用户信息服务接口 <http://localhost:10152/api/Contacts> 发送POST请求，传递类似如下body：
 
    ``` JSON
     {
@@ -130,7 +132,7 @@ SignalR背板所需。通过 [Redis for Windows](https://github.com/MicrosoftArc
 
 1. 访问 <http://localhost:10101>，在对应的空格填入第1步填入的信息。
 
-1. 点击“发送验证码”，访问 <http://localhost:8618/api/MobileCode?mobile=YourMobilePhoneNumber>，来获得验证码的值
+1. 点击“发送验证码”，访问模拟短信发送服务接口 <http://localhost:8618/api/MobileCode?mobile=YourMobilePhoneNumber> ，来获得验证码的值
 
 1. 填入验证码，点击“提交”完成注册
 
