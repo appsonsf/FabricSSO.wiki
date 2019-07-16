@@ -15,6 +15,8 @@ When creating local cluster, the data will be saved on C disk by default. If you
 For Azure Service Fabric development guide, please refer the official site：https://docs.microsoft.com/zh-cn/azure/service-fabric/.
 
 # Install SQL Server 2017 Express
+During the process of the SQL Server，please use the default instance name (like SQLEXPRESS). Add the user “Network Service” as administrator, so Service Fabric cluster can access the database by the integrated security authentication.   
+
 # Install RabbitMQ
 # Install Minio
 # Install Elasticsearch server locally
