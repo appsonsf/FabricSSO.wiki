@@ -15,7 +15,9 @@ When creating local cluster, the data will be saved on C disk by default. If you
 For Azure Service Fabric development guide, please refer the official site：https://docs.microsoft.com/zh-cn/azure/service-fabric/.
 
 # Install SQL Server 2017 Express
-During the process of the SQL Server，please use the default instance name (like SQLEXPRESS). Add the user “Network Service” as administrator, so Service Fabric cluster can access the database by the integrated security authentication.   
+During the process of the SQL Server，please use the default instance name (like SQLEXPRESS). Add the user “Network Service” as administrator, so Service Fabric cluster can access the database by the integrated security authentication.  
+ 
+![Install SQL Server Express.png](https://github.com/appsonsf/FabricSSO/wiki/.attachments/a1075ce1-2627-4b7e-b5f6-5e9888b37291.png)
 
 # Install RabbitMQ
 RabbitMQ is required by MassTransit (a free, open source, lightweight message bus for creating distributed applications using the .NET framework), as message queue on lower layer. When development the module of Event Bus，we need to start the RabbitMQ.
