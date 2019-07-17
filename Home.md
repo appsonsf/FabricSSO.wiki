@@ -1,6 +1,6 @@
 # 目录 ：
 
-[English version](Home_en)
+[English version](Home-(in-English))
 
 * [开发环境安装与配置](Development)
 * [Demo的访问](Demo)
