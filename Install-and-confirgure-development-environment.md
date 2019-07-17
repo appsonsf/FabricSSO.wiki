@@ -81,5 +81,41 @@ The following dependency basic services need to be deployed to Service Fabric cl
 Please note: the SimpleKeyValueService plans to support multiple-partition in the future.
 
 # Mock API
+As FabricSSO depends on some external service, and the code of them are not added into AppsOnSF so far, we provide some mock services to support FabricSSO. So it can work smoothly (to complete the whole demo process, for example). 
+
+Clone or download [MockApi](https://github.com/appsonsf/MockApi)，and deploy it to the Service Fabric cluster, you will get the following two services: 
+
+* MdmDataDistributeApi：Account main data interface. When user registers a new account via the AccountCenter service in FabricSSO, this mock API can be used to provide basic data of accounts. Need to access this API manually to send the mock data (saved in the momory temporarily). In this case, AccountCenter can get data from it. For detailed operations, please see introduction in below.
+* SmsService：The interface for sending SMS. During registering an account, or login with mobile verification code， this mock service is needed to send the verification code. After invoking this mock service in FabricSSo (via EventBus), you can get the value of verification code by related API. For detailed operation, please see introduction in below.
+
 # Run and debug locally
+First, please start the following application/services: RabbitMQ, SQL Server，Minio（optional for FabricSSO）,ElasticSearch（optional）,Redis（optional for debug mode）. Make sure they work well and can be connected successfully.
+
+In SQL Server, create an empty database named "SsoSfApp_MC_HangfireDb" in advance. The reason is that Hangfire cannot create database automatically.
+
+Clone or download the source code of FabricSSO to local. Run Visual Studio as administrator, open FabricSSO.sln. Set SsoSfApp as start project, press F5 to let Visual Studio deploy the application to local cluster. Then start to debug the application.
+The access URL of these Web services is the following:
+* [AccountCenterWeb](http://localhost:10101/) 
+* [ManageConsoleWeb](http://localhost:10102/) 
+* [SecurityTokenWeb](http://localhost:10103/) 
+
+To initiate the data, please access this link: http://localhost:10102/api/IntialData/Seed?token=013469bb16a2404889bf3e613e429f06 
+It will help you to create a default administrator account. So you can login and manage the data. The administrator’s username/password is: sso_admin/FabricSSO.
+
 # Register an account
+To mock the process of registering an account, please following the steps in below:
+
+1. Send POST request to mock account service http://localhost:10152/api/Contacts ,the message body is like the below:
+ {
+	 "Name":"YourName",
+	 "IdCardNo":"YourIdCardNo",
+	 "Mobile":"YourMobilePhoneNumber",
+	 "Number":"YourEmployeeNumber"
+ }
+By doing so, the mock account will be saved. The data will be expired after 5 minutes.
+
+2. Send a GET request http://localhost:10152/api/contacts/?idCardNo=YourIdCardNo，to check the data saved in the previous step.
+3. Access http://localhost:10101, and fill the fields with the data provided in the first step.
+4. Click “Send verification code” button， access the mock API of sending SMS, http://localhost:8618/api/MobileCode?mobile=YourMobilePhoneNumber ，and get the value of verification code.
+5. Input the verification code in the form, click the “Submit” button to complete the register process.
+6. Access http://localhost:10103，try to login using the account which is registered just before.
