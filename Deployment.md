@@ -2,7 +2,11 @@
 
 一旦你在Azure或本地(或第三方云)中搭建好运行环境，那么就可以开始部署FabricSSO的Demo。部署分为两种模式：手动部署和CI/CD部署。本文主要讲述手动部署模式。
 
-## 1. 配置集群负载均衡
+## 配置RabbitMQ的Virtual Host
+
+在基础设施服务配置好之后，对于RabbitMQ需要添加额外的Virtual Host：mdm，ms，sso2mdm
+
+## 配置集群负载均衡
 
 需要把从外部对集群应用的访问通过负载均衡器导向集群节点。本部署方式使用了集群Ingress模式，所以负载均衡只需要指向集群的Ingress即可。如果不需要SSL offloading这样的能力，使用4层负载均衡即可。
 如果不使用Ingress模式，那么需要使用7层负载均衡分别为每个Web前端服务配置路由。
@@ -15,7 +19,7 @@
   
 根据选用的负载均衡器的不同，配置有所不同，具体配置请参考各自文档说明。
 
-## 2. 部署Traefik服务
+## 部署Traefik服务
 
 用VS2019打开 <https://github.com/appsonsf/Infrastructure> 里面的Infrastructure.sln。
 
@@ -25,13 +29,13 @@
 
 在VS2019中发布TraefikSfApp到你的Demo集群中。
 
-## 3. 部署Common服务
+## 部署Common服务
 
 用VS2019打开 <https://github.com/appsonsf/Common> 里面的Common.sln。
 
 在VS2019中发布到CommonSfApp到你的Demo集群中。
 
-## 4. 部署Mock服务
+## 部署Mock服务
 
 用VS2019打开 <https://github.com/appsonsf/MockApi> 里面的MockApiSfApp.sln。
 
@@ -43,7 +47,7 @@
 
 在VS2019中发布MockApiSfApp到你的Demo集群中。
 
-## 5. 部署SSO相关服务
+## 部署SSO相关服务
 
 用VS2019打开 <https://github.com/appsonsf/FabricSSO> 里面的FabricSSO.sln。
 
@@ -71,7 +75,7 @@
 
 在VS2019中发布 SsoSfApp 到你的Demo集群中。
 
-## 6. 配置Traefik
+## 配置Traefik
 
 用安装了[REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client)插件的VS Code打开[Traefik.http](.attachments/Traefik.http)文件，根据你的配置修改如下参数：
 
