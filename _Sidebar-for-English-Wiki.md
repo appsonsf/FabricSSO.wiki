@@ -4,7 +4,8 @@
 * [Demo的访问](https://github.com/appsonsf/FabricSSO/wiki/Demo)
 * 本地（第三方云）运行环境
 * Azure运行环境
-* CI/CD管道
+* [手动部署Demo](https://github.com/appsonsf/FabricSSO/wiki/Deployment)
+* CI/CD部署Demo
 * 架构设计
 
 ## [Home page in English](https://github.com/appsonsf/FabricSSO/wiki/Home-(in-English))
