@@ -1,0 +1,87 @@
+@urlPre=https://appsonsf.chinaeast2.cloudapp.chinacloudapi.cn:19080/Names/
+@urlSsoAccount=sso-account.zyg.cloud
+@urlSsoMC=sso-mc.zyg.cloud
+@urlSsoLogin=sso-login.zyg.cloud
+@urlSsoSLS=sso-sls.zyg.cloud
+@urlMockMdmApi=mock-mdmapi.zyg.cloud
+@urlMockSmsService=mock-smsservice.zyg.cloud
+@urlPost=/$/GetProperty?api-version=6.0&IncludeValues=true
+
+### Sso AccountCenterWeb
+PUT {{urlPre}}Sso/AccountCenterWeb{{urlPost}}
+content-type: application/json
+
+{
+  "PropertyName": "traefik.frontend.rule",
+  "Value": {
+    "Kind": "String",
+    "Data": "Host: {{urlSsoAccount}}"
+  },
+  "CustomTypeId": "LabelType"
+}
+
+### Sso ManageConsoleWeb
+PUT {{urlPre}}Sso/ManageConsoleWeb{{urlPost}}
+content-type: application/json
+
+{
+  "PropertyName": "traefik.frontend.rule",
+  "Value": {
+    "Kind": "String",
+    "Data": "Host: {{urlSsoMC}}"
+  },
+  "CustomTypeId": "LabelType"
+}
+
+### Sso SecurityTokenWeb
+PUT {{urlPre}}Sso/SecurityTokenWeb{{urlPost}}
+content-type: application/json
+
+{
+  "PropertyName": "traefik.frontend.rule",
+  "Value": {
+    "Kind": "String",
+    "Data": "Host: {{urlSsoLogin}}"
+  },
+  "CustomTypeId": "LabelType"
+}
+
+### Sso ScanLoginService
+PUT {{urlPre}}Sso/ScanLoginService{{urlPost}}
+content-type: application/json
+
+{
+  "PropertyName": "traefik.frontend.rule",
+  "Value": {
+    "Kind": "String",
+    "Data": "Host: {{urlSsoSLS}}"
+  },
+  "CustomTypeId": "LabelType"
+}
+
+### Mock MdmDataDistributeApi
+PUT {{urlPre}}Mock/MdmDataDistributeApi{{urlPost}}
+content-type: application/json
+
+{
+  "PropertyName": "traefik.frontend.rule",
+  "Value": {
+    "Kind": "String",
+    "Data": "Host: {{urlMockMdmApi}}"
+  },
+  "CustomTypeId": "LabelType"
+}
+
+### Mock MdmDataDistributeApi
+PUT {{urlPre}}Mock/SmsService{{urlPost}}
+content-type: application/json
+
+{
+  "PropertyName": "traefik.frontend.rule",
+  "Value": {
+    "Kind": "String",
+    "Data": "Host: {{urlMockSmsService}}"
+  },
+  "CustomTypeId": "LabelType"
+}
+
