@@ -67,6 +67,7 @@
 * Diagnostics_ElasticsearchHost
 * General_StaticFileSiteHost_AccountCenter：可为AccountCenterWeb服务的Url地址
 * General_StaticFileSiteHost_SecurityToken：可为SecurityTokenWeb服务的Url地址
+* General_StaticFileSiteHost_ManageConsole：可为ManageConsoleWeb服务的Url地址
 
 在VS2019中发布 SsoSfApp 到你的Demo集群中。
 
